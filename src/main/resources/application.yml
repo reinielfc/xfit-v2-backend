@@ -4,6 +4,11 @@ spring:
     username: postgres
     password: sesame
   jpa:
+    hibernate.ddl-auto: create-drop
     properties.hibernate:
       dialect: org.hibernate.dialect.PostgreSQLDialect
       format_sql: true
+application:
+  dataloader:
+    loadData: true
+    jsonDataPath: "src/main/resources/json/exercises.json"
