@@ -1,1 +1,9 @@
-
+spring:
+  datasource:
+    url: "jdbc:postgresql://localhost:5432/xfit"
+    username: postgres
+    password: sesame
+  jpa:
+    properties.hibernate:
+      dialect: org.hibernate.dialect.PostgreSQLDialect
+      format_sql: true
