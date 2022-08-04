@@ -51,10 +51,10 @@ public class ExerciseMuscle {
     private Muscle muscle;
 
     @Column(
-            name = "is_secondary",
+            name = "is_primary",
             nullable = false
     )
-    private boolean isSecondary = false;
+    private boolean isPrimary = false;
 
     //#region constructors
 
@@ -63,9 +63,9 @@ public class ExerciseMuscle {
         this.muscle.addExerciseMuscle(this);
     }
 
-    public ExerciseMuscle(Muscle muscle, Boolean isSecondary) {
+    public ExerciseMuscle(Muscle muscle, Boolean isPrimary) {
         this(muscle);
-        this.isSecondary = isSecondary;
+        this.isPrimary = isPrimary;
     }
 
     public ExerciseMuscle(Exercise exercise, Muscle muscle) {
@@ -74,9 +74,9 @@ public class ExerciseMuscle {
         this.muscle.addExerciseMuscle(this);
     }
 
-    public ExerciseMuscle(Exercise exercise, Muscle muscle, Boolean isSecondary) {
+    public ExerciseMuscle(Exercise exercise, Muscle muscle, Boolean isPrimary) {
         this(exercise, muscle);
-        this.isSecondary = isSecondary;
+        this.isPrimary = isPrimary;
     }
 
     //#endregion
@@ -90,7 +90,7 @@ public class ExerciseMuscle {
 
         ExerciseMuscle that = (ExerciseMuscle) o;
 
-        if (isSecondary != that.isSecondary) return false;
+        if (isPrimary != that.isPrimary) return false;
         if (!Objects.equals(id, that.id)) return false;
         if (!Objects.equals(exercise, that.exercise)) return false;
         return muscle.equals(that.muscle);
@@ -101,7 +101,7 @@ public class ExerciseMuscle {
         int result = id != null ? id.hashCode() : 0;
         result = 31 * result + (exercise != null ? exercise.hashCode() : 0);
         result = 31 * result + muscle.hashCode();
-        result = 31 * result + (isSecondary ? 1 : 0);
+        result = 31 * result + (isPrimary ? 1 : 0);
         return result;
     }
 
