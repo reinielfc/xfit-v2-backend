@@ -55,14 +55,13 @@ public interface ExerciseMapper {
         Set<ExerciseMuscle> exerciseMuscles = dto.getPrimaryMuscles().stream()
                 .map(String::toLowerCase)
                 .map(Muscle::new)
-                .map(ExerciseMuscle::new)
+                .map(muscle -> new ExerciseMuscle(muscle, true))
                 .collect(Collectors.toSet());
 
-        boolean isSecondary = true;
         Set<ExerciseMuscle> secondaryMuscles = dto.getSecondaryMuscles().stream()
                 .map(String::toLowerCase)
                 .map(Muscle::new)
-                .map(muscle -> new ExerciseMuscle(muscle, isSecondary))
+                .map(ExerciseMuscle::new)
                 .collect(Collectors.toSet());
 
         exerciseMuscles.addAll(secondaryMuscles);
