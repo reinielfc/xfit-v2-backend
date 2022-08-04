@@ -85,6 +85,7 @@ public class Exercise {
                     foreignKey = @ForeignKey(name = "exercise_equipment_equipment_id_fk")
             )
     )
+    @Builder.Default
     @ToString.Include
     private Set<Equipment> equipment = new HashSet<>();
 
