@@ -14,6 +14,12 @@ import java.util.Set;
 
 @Repository
 public interface ExerciseRepository extends PagingAndSortingRepository<Exercise, Long> {
-public interface ExerciseRepository extends CrudRepository<Exercise, Long> {
+
     Optional<Exercise> findExerciseByName(String name);
+
+    @Query("select e from Exercise e inner join e.exerciseMuscles exerciseMuscles where exerciseMuscles.muscle.name = ?1")
+    Page<Exercise> findExerciseByMuscleName(String name, Pageable pageable);
+
+    @Query("select e from Exercise e inner join e.equipment equipment where equipment.name = ?1")
+    Page<Exercise> findExerciseByEquipmentName(String name, Pageable pageable);
 }
