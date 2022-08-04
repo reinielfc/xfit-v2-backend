@@ -19,11 +19,28 @@ public interface ExerciseMapper {
 
     @Mappings({
             @Mapping(target = "id", ignore = true),
-            @Mapping(target = "exerciseMuscles", source = "dto", qualifiedByName = "toExerciseMuscles", dependsOn = "name"),
-            @Mapping(target = "equipment", source = "dto.equipment", qualifiedByName = "toExerciseEquipment", dependsOn = "name"),
-            @Mapping(target = "steps", source = "dto.steps", qualifiedByName = "toStringProperty"),
-            @Mapping(target = "tips", source = "dto.tips", qualifiedByName = "toStringProperty"),
-            @Mapping(target = "references", source = "dto.references", qualifiedByName = "toStringProperty"),
+            @Mapping(
+                    target = "exerciseMuscles", source = "dto",
+                    qualifiedByName = "toExerciseMuscles",
+                    dependsOn = "name"
+            ),
+            @Mapping(
+                    target = "equipment", source = "dto.equipment",
+                    qualifiedByName = "toExerciseEquipment",
+                    dependsOn = "name"
+            ),
+            @Mapping(
+                    target = "steps", source = "dto.steps",
+                    qualifiedByName = "toStringProperty"
+            ),
+            @Mapping(
+                    target = "tips", source = "dto.tips",
+                    qualifiedByName = "toStringProperty"
+            ),
+            @Mapping(
+                    target = "references", source = "dto.references",
+                    qualifiedByName = "toStringProperty"
+            ),
     })
     Exercise map(ExerciseDto dto);
 

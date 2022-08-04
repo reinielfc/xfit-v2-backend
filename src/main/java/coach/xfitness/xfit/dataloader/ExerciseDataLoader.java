@@ -53,15 +53,17 @@ public class ExerciseDataLoader {
     private void bindCommonMuscles(List<Exercise> exercises) {
         Map<String, Muscle> muscleMap = new HashMap<>();
 
-        exercises.forEach(exercise -> exercise.getExerciseMuscles().forEach(exerciseMuscle -> {
-            Muscle muscle = exerciseMuscle.getMuscle();
-            String name = muscle.getName();
-            muscleMap.putIfAbsent(name, muscle);
+        exercises.forEach(exercise ->
+                exercise.getExerciseMuscles().forEach(exerciseMuscle -> {
+                    Muscle muscle = exerciseMuscle.getMuscle();
+                    String name = muscle.getName();
+                    muscleMap.putIfAbsent(name, muscle);
 
-            muscle = muscleMap.getOrDefault(name, muscle);
-            exerciseMuscle.setMuscle(muscle);
-            exerciseMuscle.setExercise(exercise);
-        }));
+                    muscle = muscleMap.getOrDefault(name, muscle);
+                    exerciseMuscle.setMuscle(muscle);
+                    exerciseMuscle.setExercise(exercise);
+                })
+        );
     }
 
     private void bindCommonEquipment(List<Exercise> exercises) {
