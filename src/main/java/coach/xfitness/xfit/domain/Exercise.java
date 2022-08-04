@@ -6,7 +6,7 @@ import javax.persistence.*;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
-import java.util.StringJoiner;
+import java.util.stream.Collectors;
 
 import static javax.persistence.GenerationType.SEQUENCE;
 
@@ -109,6 +109,32 @@ public class Exercise {
     }
 
     //#endregion
+
+    public String toMultilineString() {
+        return String.join("\n",
+                "Exercise(",
+                "\t" + String.join(",\n\t",
+                        "id=" + id,
+                        "name=" + name,
+                        "title=" + title,
+                        "primer=" + primer,
+                        "type=" + type,
+                        exerciseMuscles.stream()
+                                .map(ExerciseMuscle::toString)
+                                .collect(Collectors.joining(
+                                        ",\n\t\t",
+                                        "exerciseMuscles=[\n\t\t",
+                                        "\n\t]"
+                                )),
+                        equipment.stream()
+                                .map(Equipment::toString)
+                                .collect(Collectors.joining(
+                                        ",\n\t\t",
+                                        "equipment=[\n\t\t",
+                                        "\n\t]"
+                                ))),
+                ")");
+    }
 
     //#region setters/adders
 
