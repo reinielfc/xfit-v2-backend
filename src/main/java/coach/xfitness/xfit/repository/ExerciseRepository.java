@@ -22,4 +22,24 @@ public interface ExerciseRepository extends PagingAndSortingRepository<Exercise,
 
     @Query("select e from Exercise e inner join e.equipment equipment where equipment.name = ?1")
     Page<Exercise> findExerciseByEquipmentName(String name, Pageable pageable);
+
+    @Query("select e from Exercise e")
+    Page<ExerciseSummary> getExercisesSummary(Pageable pageable);
+
+    interface ExerciseSummary {
+        Long getId();
+
+        String getName();
+
+        String getTitle();
+
+        String getPrimer();
+
+        String getType();
+
+        Set<ExerciseMuscle> getExerciseMuscles();
+
+        Set<Equipment> getEquipment();
+    }
+
 }
