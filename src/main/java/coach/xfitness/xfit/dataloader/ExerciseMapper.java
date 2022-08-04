@@ -3,7 +3,7 @@ package coach.xfitness.xfit.dataloader;
 import coach.xfitness.xfit.domain.Equipment;
 import coach.xfitness.xfit.domain.Exercise;
 import coach.xfitness.xfit.domain.ExerciseMuscle;
-import coach.xfitness.xfit.domain.Muscle;;
+import coach.xfitness.xfit.domain.Muscle;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Mappings;
